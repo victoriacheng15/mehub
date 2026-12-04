@@ -3,7 +3,6 @@ title: "Automating Local Git Repository Sync Operations"
 description: "How a custom Python script automates fetching and rebasing local git repositories to eliminate manual folder switching and handle branch naming conventions automatically."
 date: 2026-12-01
 tags: ["python", "automation"]
-draft: true
 ---
 
 ## The Workspace Sync Problem
