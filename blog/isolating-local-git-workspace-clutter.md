@@ -49,4 +49,3 @@ Inside `z-local/`, temporary artifacts stay isolated without breaking repository
 Exclusion boundaries require balancing contributor isolation against repository hygiene. In my workflow, adding private scratch patterns to root `.gitignore` files polluted upstream diffs and blocked branch rebases, while global machine rules risked ignoring directories another project intentionally tracks.
 
 Using `.git/info/exclude` gives me an ideal containment boundary. It isolates my task checklists and debug artifacts within the local clone's metadata, keeping context close to the code while guaranteeing zero leakage into upstream pull requests.
-
