@@ -3,7 +3,6 @@ title: "Isolating Local Git Workspace Clutter"
 description: "How to isolate local scratchpads and debug artifacts using .git/info/exclude without polluting shared repository rules or leaking machine settings to upstream branches."
 date: 2026-12-15
 tags: ["git", "automation"]
-draft: true
 ---
 
 ## Polluted Commits From Local Scratchpads
