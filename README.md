@@ -13,9 +13,7 @@ I write blog posts in Markdown, manage structured content in YAML, and use Go te
 
 > **Philosophy**: *Automate repetition. Preserve judgment.*
 
-I wanted a personal website that was simple to maintain, fast to build, and enjoyable to develop.
-
-Building my own static site generator gave me control over the entire process, from writing content to generating the final website.
+I designed Mehub around this principle. Repetitive tasks such as synchronizing blog posts, updating contribution data, and generating pull requests are automated. Decisions about when content is ready and what gets published remain mine.
 
 - **Lightweight toolchain** — Go and the standalone Tailwind CSS CLI handle site generation.
 - **Fast builds** — The entire site generates in under 10 seconds.
