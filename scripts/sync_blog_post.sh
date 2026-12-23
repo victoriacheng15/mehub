@@ -19,7 +19,7 @@ echo "Slug: $SLUG"
 # ==== Fetch the blog post content from the API ====
 echo "Fetching blog post content from API..."
 if ! RESPONSE=$(curl -fsS \
-  -H "Authorization: token $SYNC_BLOG_TOKEN" \
+  -H "Authorization: Bearer $SYNC_BLOG_TOKEN" \
   -H "Accept: application/vnd.github.v3+json" \
   "$API_LINK"); then
   echo "Error: Failed to fetch blog post content from GitHub API." >&2
