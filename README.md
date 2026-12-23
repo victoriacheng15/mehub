@@ -13,7 +13,9 @@ I write blog posts in Markdown, manage structured content in YAML, and use Go te
 
 > **Philosophy**: *Automate repetition. Preserve judgment.*
 
-I designed Mehub around this principle. Repetitive tasks such as synchronizing blog posts, updating contribution data, and generating pull requests are automated. Decisions about when content is ready and what gets published remain mine.
+I designed Mehub around this principle. For example, I decide when a blog post is ready by labeling a GitHub issue. Automation handles content synchronization, Markdown generation, and pull request creation. The final review and merge remain mine.
+
+The same approach applies to maintaining contribution data and other repetitive tasks across the project.
 
 - **Lightweight toolchain** — Go and the standalone Tailwind CSS CLI handle site generation.
 - **Fast builds** — The entire site generates in under 10 seconds.
