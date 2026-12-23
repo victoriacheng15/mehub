@@ -18,11 +18,15 @@ echo "Slug: $SLUG"
 
 # ==== Fetch the blog post content from the API ====
 echo "Fetching blog post content from API..."
-curl -s \
+if ! RESPONSE=$(curl -fsS \
   -H "Authorization: token $SYNC_BLOG_TOKEN" \
   -H "Accept: application/vnd.github.v3+json" \
-  "$API_LINK" | \
-  jq '.[0].body' | \
+  "$API_LINK"); then
+  echo "Error: Failed to fetch blog post content from GitHub API." >&2
+  exit 1
+fi
+
+jq '.[0].body' <<< "$RESPONSE" | \
   sed -e 's/^"//' | \
   sed -e 's/"$//' | \
   sed -e 's/\\n/\n/g' | \
