@@ -11,11 +11,6 @@ permissions:
 jobs:
   post:
     runs-on: ubuntu-latest
-    env:
-      ID: ${{ github.event.client_payload.issue_id }}
-      BLOG_TITLE: ${{ github.event.client_payload.issue_title }}
-      SYNC_BLOG_TOKEN: ${{ secrets.SYNC_BLOG_TOKEN }}
-      API_LINK: ${{ vars.API_LINK }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,6 +21,11 @@ jobs:
 
       - name: Sync post
         id: sync_script
+        env:
+          ID: ${{ github.event.client_payload.issue_id }}
+          BLOG_TITLE: ${{ github.event.client_payload.issue_title }}
+          SYNC_BLOG_TOKEN: ${{ secrets.SYNC_BLOG_TOKEN }}
+          API_LINK: ${{ vars.API_LINK }}
         run: ./scripts/sync_blog_post.sh
 
       - name: Commit and open pull request
