@@ -11,6 +11,8 @@ I write blog posts in Markdown, manage structured content in YAML, and use Go te
 
 ## Why Mehub?
 
+> **Philosophy**: *Automate repetition. Preserve judgment.*
+
 I wanted a personal website that was simple to maintain, fast to build, and enjoyable to develop.
 
 Building my own static site generator gave me control over the entire process, from writing content to generating the final website.
@@ -75,5 +77,3 @@ flowchart TD
     H --> K
     J --> K
 ```
-
-The generated files are ready for deployment to any static hosting provider.
