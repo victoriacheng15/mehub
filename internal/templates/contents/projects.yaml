@@ -43,11 +43,11 @@ projects:
       - Developer Workflows
 
 contributions:
-  lastUpdated: "2026-12-19"
+  lastUpdated: "2026-12-24"
   summary:
-    totalContributions: 81
+    totalContributions: 49
     prsAuthored: 19
-    triageAndReviews: 62
+    triageAndReviews: 30
   items:
     - repo: chaos-mesh/chaos-mesh
       link: https://github.com/chaos-mesh/chaos-mesh
@@ -98,16 +98,52 @@ contributions:
           title: "feat(e2e-test): implement gherkin BDD runner and podkill scenarios"
           status: merged
         - type: Issue
-          number: 5080
-          title: "[Bug]: Grafana Dashboard 15918 Namespace variable query is broken"
+          number: 5348
+          title: "test(e2e): migrate NetworkPartition and PeersCrossover to Gherkin"
           status: open
         - type: Issue
-          number: 5062
-          title: "[Bug]: Total Experiments Status chart shrinks on page navigation"
+          number: 5197
+          title: "test(e2e-test): migrate networkdelay scenarios to gherkin BDD"
           status: closed
         - type: Issue
-          number: 5031
-          title: "[Bug]: TypeError: Cannot read properties of undefined (reading 'selector')"
+          number: 5077
+          title: "fix(ui): prevent total status chart from shrinking on dashboard nav"
+          status: closed
+        - type: Issue
+          number: 5075
+          title: "build(images): migrate chaos-daemon base image from debian to alpine"
+          status: open
+        - type: Issue
+          number: 5061
+          title: "fix(dashboard): dynamically verify CRDs before registering collectors"
+          status: closed
+        - type: Issue
+          number: 5059
+          title: "test(e2e-test): migrate remaining podchaos scenarios to gherkin BDD"
+          status: closed
+        - type: Issue
+          number: 5046
+          title: "fix(ui): resolve token validation and lockout loop"
+          status: closed
+        - type: Issue
+          number: 5042
+          title: "fix(multicluster): fix remote chaos monitor naming collision"
+          status: closed
+        - type: Issue
+          number: 5034
+          title: "fix(dashboard): TypeError crash on Workflow schedule details"
+          status: closed
+        - type: Issue
+          number: 5028
+          title: "refactor(e2e-test): integrate gherkin in CI and migrate namespace setup"
+          status: closed
+        - type: Issue
+          number: 5016
+          title: "fix(dashboard): support serving UI under a configurable subpath"
+          status: closed
+        - type: Issue
+          number: 5013
+          title: "feat(e2e-test): implement gherkin BDD runner and podkill scenarios"
           status: closed
     - repo: backstage/backstage
       link: https://github.com/backstage/backstage
@@ -125,6 +161,22 @@ contributions:
           number: 35567
           title: "feat(core-components): allow configuring CopyTextButton visual variant"
           status: merged
+        - type: Issue
+          number: 36160
+          title: "fix(config): safe fallback traversal for optional config lookups"
+          status: open
+        - type: Issue
+          number: 35571
+          title: "fix(scaffolder): explicitly define github:repo:create inputs"
+          status: closed
+        - type: Issue
+          number: 35570
+          title: "fix(repo-tools): bump @microsoft/api-extractor to fix minimatch CVEs"
+          status: closed
+        - type: Issue
+          number: 35567
+          title: "feat(core-components): allow configuring CopyTextButton visual variant"
+          status: closed
     - repo: meshery/meshery
       link: https://github.com/meshery/meshery
       description: "Meshery, the cloud native manager"
@@ -142,8 +194,16 @@ contributions:
           title: "[UI] Fix dashboard detail view crash during loading"
           status: merged
         - type: Issue
-          number: 20897
-          title: "[UI] TypeError: Cannot read properties of undefined (reading 'find') in dashboard"
+          number: 21805
+          title: "[Models] Add CacheSubnetGroup edge rules in aws-elasticache-controller"
+          status: open
+        - type: Issue
+          number: 21718
+          title: "[CI] Add readiness probe gate to E2E test workflow"
+          status: open
+        - type: Issue
+          number: 20899
+          title: "[UI] Fix dashboard detail view crash during loading"
           status: closed
     - repo: cucumber/godog
       link: https://github.com/cucumber/godog
@@ -157,3 +217,11 @@ contributions:
           number: 760
           title: "fix(hooks): wrap errors to preserve sentinel values"
           status: merged
+        - type: Issue
+          number: 771
+          title: "fix(formatters): export PickleStepResult and PickleAttachment"
+          status: open
+        - type: Issue
+          number: 760
+          title: "fix(hooks): wrap errors to preserve sentinel values"
+          status: closed
