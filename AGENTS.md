@@ -58,7 +58,7 @@ make ssg-build   # Setup Go and Tailwind CLI, then build the SSG
 ```bash
 python3 scripts/audit_tags.py            # Audit and validate tags across blog posts
 python3 scripts/update_fork_cache.py     # Query GitHub for fork parent repositories and update scripts/fork_cache.json
-python3 scripts/fetch_contributions.py   # Update projects.yaml with latest pull requests and issues
+python3 scripts/update_contributions.py   # Update projects.yaml with latest pull requests and issues
 ```
 
 ## Architecture
