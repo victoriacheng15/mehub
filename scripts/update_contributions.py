@@ -22,11 +22,11 @@ USERNAME = os.environ.get("GITHUB_USER", "victoriacheng15")
 API_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 REPOS: list[str] = []
 EXCLUDED_REPOS = {
-    "career-ops-hq/career-ops",
     "chaos-mesh/website",
     "meshery/meshery.io",
 }
-MIN_PR_COUNT = 1  # Repositories must have more than 1 PR to be listed
+# Repositories must have more than 1 PR to be listed
+MIN_PR_COUNT = 1
 
 # API base headers (preserving custom User-Agent)
 HEADERS = {
