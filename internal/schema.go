@@ -33,6 +33,7 @@ type Project struct {
 	Title            string   `yaml:"title"`
 	ShortDescription string   `yaml:"shortDescription"`
 	Link             string   `yaml:"link"`
+	LiveSite         string   `yaml:"liveSite"`
 	Techs            []string `yaml:"techs"`
 	Emoji            string   `yaml:"emoji"`
 }
@@ -158,6 +159,8 @@ type PageData struct {
 	CurrentPage  int
 	TotalPages   int
 	PathPrefix   string
+	CurrentHref  string
+	SectionHref  string
 }
 
 // SearchItem maps structure for index searching on the frontend search index payload.
