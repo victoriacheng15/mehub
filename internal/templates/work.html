@@ -8,10 +8,10 @@
     <!-- Tab Navigation -->
     <div class="border-b border-slate-800">
         <nav class="flex gap-8" aria-label="Work tabs" role="tablist">
-            <button id="tab-btn-opensource" role="tab" aria-selected="true" aria-controls="tab-content-opensource" class="py-4 px-1 border-b-2 border-violet-500 font-bold text-sm text-violet-400 tracking-wider uppercase focus:outline-none cursor-pointer transition-all duration-200">
+            <button id="tab-btn-opensource" role="tab" aria-selected="true" aria-controls="tab-content-opensource" class="py-4 px-1 border-b-2 border-violet-500 font-bold text-sm text-violet-400 tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 cursor-pointer transition-all duration-200">
                 Open Source
             </button>
-            <button id="tab-btn-projects" role="tab" aria-selected="false" aria-controls="tab-content-projects" class="py-4 px-1 border-b-2 border-transparent font-bold text-sm text-slate-400 hover:text-slate-200 tracking-wider uppercase focus:outline-none cursor-pointer transition-all duration-200">
+            <button id="tab-btn-projects" role="tab" aria-selected="false" aria-controls="tab-content-projects" class="py-4 px-1 border-b-2 border-transparent font-bold text-sm text-slate-400 hover:text-slate-200 tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 cursor-pointer transition-all duration-200">
                 Featured Projects
             </button>
         </nav>
@@ -21,22 +21,22 @@
     <div id="tab-content-opensource" role="tabpanel" aria-labelledby="tab-btn-opensource" class="block transition-all duration-300">
         {{ if .Config.Contributions.Items }}
         <div class="flex flex-col gap-1 mb-6">
-            <span class="text-xs text-slate-500 font-normal uppercase tracking-wider">Last updated: {{ .Config.Contributions.LastUpdated }}</span>
+            <span class="text-xs text-slate-400 font-normal uppercase tracking-wider">Last updated: {{ .Config.Contributions.LastUpdated }}</span>
         </div>
 
         {{ if .Config.Contributions.Summary.TotalContributions }}
         <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl flex flex-col items-center text-center gap-1">
-                <dt class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Total Contributions</dt>
-                <dd class="m-0 text-3xl font-bold font-mono text-violet-400">{{ .Config.Contributions.Summary.TotalContributions }}</dd>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Contributions</dt>
+                <dd class="m-0 text-3xl font-bold font-mono text-gold-300">{{ .Config.Contributions.Summary.TotalContributions }}</dd>
             </div>
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl flex flex-col items-center text-center gap-1">
-                <dt class="text-xs uppercase tracking-wider text-slate-500 font-semibold">PRs Authored</dt>
-                <dd class="m-0 text-3xl font-bold font-mono text-violet-400">{{ .Config.Contributions.Summary.PRsAuthored }}</dd>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">PRs Authored</dt>
+                <dd class="m-0 text-3xl font-bold font-mono text-gold-300">{{ .Config.Contributions.Summary.PRsAuthored }}</dd>
             </div>
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl flex flex-col items-center text-center gap-1">
-                <dt class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Triage & Code Reviews</dt>
-                <dd class="m-0 text-3xl font-bold font-mono text-violet-400">{{ .Config.Contributions.Summary.TriageAndReviews }}</dd>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Triage & Code Reviews</dt>
+                <dd class="m-0 text-3xl font-bold font-mono text-gold-300">{{ .Config.Contributions.Summary.TriageAndReviews }}</dd>
             </div>
         </dl>
         {{ end }}
@@ -47,14 +47,14 @@
                 <article class="flex flex-col gap-4 p-6 bg-slate-900 border border-slate-800 rounded-xl">
                     <div class="flex flex-col gap-2">
                         <h3 class="text-lg font-bold text-slate-200">
-                            <a href="{{ $contrib.Link }}" target="_blank" rel="noopener noreferrer" class="hover:text-violet-400 transition-colors">
+                            <a href="{{ $contrib.Link }}" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">
                                 {{ $contrib.Repo }}
                             </a>
                         </h3>
                         <p class="text-slate-400 text-sm leading-relaxed">{{ $contrib.Description }}</p>
                     </div>
 
-                    <ul class="flex flex-col gap-3 list-none pl-4 border-l border-violet-500/40">
+                    <ul class="flex flex-col gap-3 list-none pl-4 border-l border-gold-300/40">
                         {{ range $itemIndex, $item := $contrib.Items }}
                         <li class="{{ if ge $itemIndex 3 }}hidden additional-pr-{{ $cIndex }} transition-all duration-300{{ end }}">
                             <a href="{{ $contrib.Link }}/{{ if eq $item.Type "PR" }}pull{{ else }}issues{{ end }}/{{ $item.Number }}" target="_blank" rel="noopener noreferrer" class="group flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 text-sm">
@@ -73,9 +73,9 @@
                                         </svg>
                                     </span>
                                     {{ end }}
-                                    <span class="text-slate-500 font-mono group-hover:text-violet-400 transition-colors">#{{ $item.Number }}</span>
+                                    <span class="text-slate-400 font-mono group-hover:text-gold-300 transition-colors">#{{ $item.Number }}</span>
                                 </div>
-                                <span class="text-slate-300 group-hover:text-violet-400 transition-colors leading-snug">{{ $item.Title }}</span>
+                                <span class="text-slate-300 group-hover:text-gold-300 transition-colors leading-snug">{{ $item.Title }}</span>
                             </a>
                         </li>
                         {{ end }}
@@ -83,7 +83,7 @@
 
                     {{ if gt (len $contrib.Items) 3 }}
                     <div class="mt-2">
-                        <button class="toggle-prs-btn text-xs font-semibold text-violet-400 hover:text-violet-300 transition-colors cursor-pointer flex items-center gap-1"
+                        <button class="toggle-prs-btn text-xs font-semibold text-gold-300 hover:text-gold-300/80 transition-colors cursor-pointer flex items-center gap-1"
                                 data-repo-index="{{ $cIndex }}">
                             <span>see more ↓</span>
                         </button>
@@ -120,10 +120,16 @@
                             <li class="px-2 py-1 bg-slate-800 text-slate-300 text-xs font-semibold rounded border border-slate-700">{{ . }}</li>
                             {{ end }}
                         </ul>
-                        <div class="flex items-center gap-2">
-                            <a href="https://github.com/{{ if eq $project.Link "platform-actions" }}victoriacheng15hub{{ else }}victoriacheng15{{ end }}/{{ $project.Link }}#readme" target="_blank" rel="noopener noreferrer" 
-                                class="text-violet-400 font-bold hover:text-violet-300 transition-colors group/link flex items-center gap-2 text-sm">
-                                View Project <span class="group-hover/link:translate-x-1 transition-transform" aria-hidden="true">→</span>
+                        <div class="flex flex-col items-start text-sm">
+                            {{ if $project.LiveSite }}
+                            <a href="{{ $project.LiveSite }}" target="_blank" rel="noopener noreferrer"
+                                class="py-3 font-bold text-gold-300 hover:underline underline-offset-4">
+                                View live site <span aria-hidden="true">↗</span>
+                            </a>
+                            {{ end }}
+                            <a href="https://github.com/{{ if eq $project.Link "platform-actions" }}victoriacheng15hub{{ else }}victoriacheng15{{ end }}/{{ $project.Link }}#readme" target="_blank" rel="noopener noreferrer"
+                                class="py-3 font-bold text-gold-300 hover:underline underline-offset-4">
+                                View source <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </div>

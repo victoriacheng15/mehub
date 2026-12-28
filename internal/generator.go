@@ -95,6 +95,13 @@ func (g *SiteGenerator) RenderPage(dir, filename, tmplPath string, titlePrefix s
 	data.Config = g.Config
 	data.CurrentYear = time.Now().Year()
 	data.Title = title
+	if data.PathPrefix == "" {
+		data.CurrentHref = filename
+	}
+	data.SectionHref = data.CurrentHref
+	if tmplPath == "blog.html" || tmplPath == "post.html" {
+		data.SectionHref = "blog.html"
+	}
 
 	var buf bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&buf, "base.html", data); err != nil {

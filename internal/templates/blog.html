@@ -7,41 +7,58 @@
     <h1 id="blog-title" class="heading-typeout text-3xl font-bold text-violet-400 font-mono">Blog</h1>
     {{ end }}
 
-    <!-- Topic Filters -->
-    <ul class="flex flex-wrap gap-3 list-none">
-        <li>
-            <a id="tag-all" href="{{ .PathPrefix }}blog.html" class="px-3 py-1.5 text-xs font-bold rounded-full border transition-all {{ if not (stringsHasPrefix .Title "#") }}bg-violet-500/10 border-violet-500/30 text-violet-400{{ else }}bg-slate-900 border-slate-800 text-slate-400 hover:text-violet-400 hover:border-violet-500/30{{ end }}">
-                All
-            </a>
-        </li>
-        {{ range .Tags }}
-        {{ $active := false }}
-        {{ if stringsHasPrefix $.Title "#" }}
-            {{ $currentTag := stringsTrimPrefix (index (split $.Title " | ") 0) "#" }}
-            {{ if eq $currentTag . }}
-                {{ $active = true }}
-            {{ end }}
-        {{ end }}
-        <li>
-            <a data-tag="{{ . }}" href="{{ $.PathPrefix }}tags/{{ . }}.html" class="tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all {{ if $active }}bg-violet-500/10 border-violet-500/30 text-violet-400{{ else }}bg-slate-900 border-slate-800 text-slate-400 hover:text-violet-400 hover:border-violet-500/30{{ end }}">
-                #{{ . }} <span class="text-[10px] opacity-60">({{ index $.TagCounts . }})</span>
-            </a>
-        </li>
-        {{ end }}
-    </ul>
-
-    <div class="relative w-full">
-        <input type="text" id="search-input" aria-label="Search blog posts" placeholder="Search posts..." 
-            class="w-full px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-slate-200 focus:outline-none focus:border-violet-500/40 transition-colors">
-        <div id="search-results-count" aria-live="polite" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 font-bold"></div>
+    <div>
+        <div class="relative">
+            <svg aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="m15 15 5 5" />
+            </svg>
+            <input type="search" id="search-input" aria-label="Search blog posts" placeholder="Search posts…"
+                class="min-h-11 w-full rounded-lg border border-slate-700 bg-slate-900 py-2 pr-4 pl-11 text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300">
+        </div>
+        <div id="search-results-count" role="status" class="text-sm text-slate-400 not-empty:mt-3"></div>
     </div>
+
+    <details class="group rounded-lg border border-slate-800 bg-slate-900/50"{{ if stringsHasPrefix .Title "#" }} open{{ end }}>
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-4 text-sm font-semibold text-slate-200 hover:text-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 [&::-webkit-details-marker]:hidden">
+            <svg aria-hidden="true" class="size-4 shrink-0 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M4 6h16M7 12h10m-7 6h4" />
+            </svg>
+            Filter by topic
+            <span id="topic-count" class="text-xs text-slate-400" aria-live="polite"></span>
+            <svg aria-hidden="true" class="ml-auto size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </summary>
+        <ul class="flex flex-wrap gap-x-3 gap-y-4 list-none px-4 pt-2 pb-4">
+            <li>
+                <a id="tag-all" href="{{ .PathPrefix }}blog.html" class="px-3 py-1.5 text-xs font-bold rounded-full border transition-all {{ if not (stringsHasPrefix .Title "#") }}bg-gold-300/10 border-gold-300/40 text-gold-300{{ else }}bg-slate-900 border-slate-800 text-slate-400 hover:text-gold-300 hover:border-gold-300/40{{ end }}">
+                    All
+                </a>
+            </li>
+            {{ range .Tags }}
+            {{ $active := false }}
+            {{ if stringsHasPrefix $.Title "#" }}
+                {{ $currentTag := stringsTrimPrefix (index (split $.Title " | ") 0) "#" }}
+                {{ if eq $currentTag . }}
+                    {{ $active = true }}
+                {{ end }}
+            {{ end }}
+            <li>
+                <a data-tag="{{ . }}" href="{{ $.PathPrefix }}tags/{{ . }}.html" class="tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all {{ if $active }}bg-gold-300/10 border-gold-300/40 text-gold-300{{ else }}bg-slate-900 border-slate-800 text-slate-400 hover:text-gold-300 hover:border-gold-300/40{{ end }}">
+                    #{{ . }} <span class="text-[10px] opacity-60">({{ index $.TagCounts . }})</span>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </details>
     
     <ul id="default-list" class="flex flex-col gap-6 list-none ">
         {{ range .Posts }}
         <li>
             <article>
                 <a href="{{ $.PathPrefix }}blog/{{ .Slug }}.html" class="flex flex-col gap-3 p-6 bg-slate-900 border border-slate-800 hover:border-violet-500/30 transition-all group rounded-xl">
-                    <time class="text-sm text-slate-500 uppercase tracking-wider font-bold">{{ .Date.Format "January 02, 2006" }}</time>
+                    <time class="text-sm text-slate-400 uppercase tracking-wider font-bold">{{ .Date.Format "January 02, 2006" }}</time>
                     <h2 class="text-2xl font-bold text-slate-200 group-hover:text-violet-400 transition-colors">
                         {{ .Title }}
                     </h2>
@@ -73,7 +90,7 @@
         <span></span>
         {{ end }}
 
-        <span class="text-slate-500 font-medium">Page {{ .CurrentPage }} of {{ .TotalPages }}</span>
+        <span class="text-slate-400 font-medium">Page {{ .CurrentPage }} of {{ .TotalPages }}</span>
 
         {{ if lt .CurrentPage .TotalPages }}
         <a href="{{ .PathPrefix }}blog/{{ add .CurrentPage 1 }}.html" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 font-bold hover:text-violet-400 hover:border-violet-500/30 transition-all rounded-lg">Next</a>
@@ -116,10 +133,12 @@
         const regex = new RegExp(`(&[a-zA-Z0-9#]+;)|(${escapedQuery})`, 'gi');
         return escapedText.replace(regex, (match, entity, q) => {
             if (entity) return entity;
-            return `<mark class="bg-violet-500/20 text-violet-300 px-0.5 rounded">${q}</mark>`;
+            return `<mark class="bg-gold-300/20 text-gold-300 px-0.5 rounded">${q}</mark>`;
         });
     }
 
+    const topicLimit = 3;
+    const topicCount = document.getElementById('topic-count');
     const selectedTags = new Set();
     if (pageTitle.startsWith('#')) {
         const initialTag = pageTitle.split(' | ')[0].substring(1);
@@ -127,6 +146,11 @@
             selectedTags.add(initialTag);
         }
     }
+
+    function updateTopicCount() {
+        topicCount.textContent = selectedTags.size + '/' + topicLimit;
+    }
+    updateTopicCount();
 
     async function loadIndex() {
         if (searchIndex) return;
@@ -155,12 +179,10 @@
             const tag = link.getAttribute('data-tag');
             if (selectedTags.has(tag)) {
                 selectedTags.delete(tag);
+            } else if (selectedTags.size < topicLimit) {
+                selectedTags.add(tag);
             } else {
-                if (selectedTags.size < 3) {
-                    selectedTags.add(tag);
-                } else {
-                    return;
-                }
+                return;
             }
             updateFilter();
         });
@@ -180,20 +202,21 @@
     }
 
     function updateTagStyles() {
+        updateTopicCount();
         tagLinks.forEach(link => {
             const tag = link.getAttribute('data-tag');
             if (selectedTags.has(tag)) {
-                link.className = "tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-violet-500/10 border-violet-500/30 text-violet-400";
+                link.className = "tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-gold-300/10 border-gold-300/40 text-gold-300";
             } else {
-                link.className = "tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-slate-900 border-slate-800 text-slate-400 hover:text-violet-400 hover:border-violet-500/30";
+                link.className = "tag-link px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-slate-900 border-slate-800 text-slate-400 hover:text-gold-300 hover:border-gold-300/40";
             }
         });
 
         if (tagAll) {
             if (selectedTags.size === 0) {
-                tagAll.className = "px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-violet-500/10 border-violet-500/30 text-violet-400";
+                tagAll.className = "px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-gold-300/10 border-gold-300/40 text-gold-300";
             } else {
-                tagAll.className = "px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-slate-900 border-slate-800 text-slate-400 hover:text-violet-400 hover:border-violet-500/30";
+                tagAll.className = "px-3 py-1.5 text-xs font-bold rounded-full border transition-all bg-slate-900 border-slate-800 text-slate-400 hover:text-gold-300 hover:border-gold-300/40";
             }
         }
     }
@@ -232,7 +255,7 @@
             <li>
                 <article>
                     <a href="${pathPrefix}blog/${item.slug}.html" class="flex flex-col gap-3 p-6 bg-slate-900 border border-slate-800 hover:border-violet-500/30 transition-all group rounded-xl">
-                        <time class="text-sm text-slate-500 uppercase tracking-wider font-bold">${item.date}</time>
+                        <time class="text-sm text-slate-400 uppercase tracking-wider font-bold">${item.date}</time>
                         <h2 class="text-2xl font-bold text-slate-200 group-hover:text-violet-400 transition-colors">
                             ${highlight(item.title, query)}
                         </h2>

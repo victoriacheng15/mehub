@@ -17,7 +17,9 @@
   --color-violet-400: #a78bfa;
   --color-violet-500: #8b5cf6;
 
-  /* Typography Colors (Prose Overrides for Violet Theme) */
+  --color-gold-300: #f4c76b;
+
+  /* Typography Colors */
   --tw-prose-body: var(--color-slate-200);
   --tw-prose-headings: var(--color-violet-400);
   --tw-prose-links: var(--color-violet-400);

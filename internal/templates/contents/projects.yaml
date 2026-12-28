@@ -3,6 +3,7 @@ projects:
     emoji: 🎨
     shortDescription: Serverless media engine (Go, Next.js, Azure) for covers, carousels, and GIFs. Provisioned with Terraform, featuring async queue processing, WCAG AA checks, and rootless Podman Dev Containers.
     link: cover-craft
+    liveSite: https://cover-craft-ui.azurewebsites.net/
     techs:
       - TypeScript
       - React (Next.js)
@@ -15,6 +16,7 @@ projects:
     emoji: ⚡
     shortDescription: Event-driven serverless ingestion engine with zero-NAT ECS Fargate, SQS buffering, idempotent DynamoDB dispatch, and codified CloudWatch SLOs. Automated via Terraform & GitHub Actions.
     link: serverless-ingestion-engine
+    liveSite: https://victoriacheng15.github.io/serverless-ingestion-engine/
     techs:
       - Python
       - AWS
@@ -24,6 +26,7 @@ projects:
     emoji: ☸️
     shortDescription: Bare-metal dual-node Proxmox VE cluster with OpenTofu IaC, Ansible OS baselines, Cilium eBPF overlay networking, declarative ArgoCD GitOps, and an external Raspberry Pi quorum tiebreaker.
     link: kubernetes-homelab
+    liveSite: https://victoriacheng15.github.io/kubernetes-homelab/
     techs:
       - Proxmox VE
       - Ansible
