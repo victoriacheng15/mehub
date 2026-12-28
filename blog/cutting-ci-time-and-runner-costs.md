@@ -98,5 +98,3 @@ My goal was to eliminate runner sprawl by consolidating application checks into 
 - [GitHub Docs: Standard runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories) (standard Linux runners allocate 4 vCPUs, 16 GB RAM, and 14 GB SSD storage).
 - [GitHub Docs: About GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners) (ephemeral, dedicated virtual machines provisioned per job).
 - [GitHub Docs: Understanding GitHub Actions - Jobs](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions#jobs) (each job runs in an independent virtual machine instance).
-
-
