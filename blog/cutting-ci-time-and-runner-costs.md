@@ -3,7 +3,6 @@ title: "Cutting CI Time and Runner Costs"
 description: "Consolidating fragmented polyglot pipelines into a unified runner reduced cloud virtual machine overhead, eliminated setup waste, and ran approximately 28 seconds faster."
 date: 2026-12-29
 tags: ["automation", "platform", "cloud"]
-draft: true
 ---
 
 ## The Hidden Cost of Micro-Jobs
