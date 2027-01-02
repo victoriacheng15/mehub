@@ -46,16 +46,20 @@ projects:
       - Developer Workflows
 
 contributions:
-  lastUpdated: "2026-12-31"
+  lastUpdated: "2027-01-02"
   summary:
-    totalContributions: 82
-    prsAuthored: 20
-    triageAndReviews: 62
+    totalContributions: 91
+    prsAuthored: 21
+    triageAndReviews: 70
   items:
     - repo: chaos-mesh/chaos-mesh
       link: https://github.com/chaos-mesh/chaos-mesh
       description: "A Chaos Engineering Platform for Kubernetes."
       items:
+        - type: PR
+          number: 5405
+          title: "fix(networkchaos): allow deletion after a failed injection"
+          status: open
         - type: PR
           number: 5396
           title: "fix(iochaos): allow deletion after a failed injection"
